@@ -15,12 +15,12 @@
 	},
 	"early-load": true,
 	"links": {
-		"source": "https://github.com/waolth/FreeGamesFixed",
+		"source": "https://github.com/waolth/FreeGames-2.2091",
 		"community": "https://discord.gg/gXg8w4xJDA"
 	},
 	"issues": {
 		"info": "Report fork issues on GitHub!",
-		"url": "https://github.com/waolth/FreeGamesFixed/issues"
+		"url": "https://github.com/waolth/FreeGames-2.2091/issues"
 	},
 	"resources": {
 		"spritesheets": {
