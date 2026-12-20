@@ -7,7 +7,9 @@ using namespace geode::prelude;
 
 class WorldLevelPopup : public geode::Popup {
 protected:
-    bool setup(std::string const& value) {
+    bool init(std::string const& value) {
+        if (!Popup::init(300.f, 260.f)) return false;
+
         auto winSize = CCDirector::sharedDirector()->getWinSize();
         this->setID("worldLevelPopup"_spr);
     
@@ -25,7 +27,7 @@ public:
         auto ret = new WorldLevelPopup();
 
         
-        if (ret && ret->init(300.f, 260.f) && ret->setup(text)) {
+        if (ret && ret->init(text)) {
             ret->autorelease();
             return ret;
         }

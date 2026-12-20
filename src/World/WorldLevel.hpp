@@ -1,7 +1,6 @@
 #pragma once
 #include <Geode/Bindings.hpp>
 #include <Geode/Geode.hpp>
-#include <Geode/ui/Popup.hpp>
 class WorldLevel : public geode::Popup {
 
 protected:
@@ -16,9 +15,9 @@ private:
 
 
   
-    void keyBackClicked() override;
+    virtual void keyBackClicked();
     void updatePageWithObject(CCObject* page, CCObject* object);
-    void onClose(CCObject*) override;
+    void onClose(CCObject*);
     int m_level;
 };
 

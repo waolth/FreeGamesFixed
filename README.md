@@ -1,47 +1,48 @@
-# 🚀 MoreGames - Windows Fix (Geode v5.6.1)
+# MoreGames (FreeGames) (Geode v6.1.0 Fork)
 
-![GitHub Stars](https://img.shields.io/github/stars/waolth/FreeGamesFixed?style=social)
+> **Unofficial fork** updated for **Geode v6.1.0** and **Geometry Dash 2.2091** by **[waolth](https://github.com/waolth)**.
+>
+> All credit for the original mod goes to **BitZ** ([iArtie/FreeGames](https://github.com/iArtie/FreeGames)).
 
-This is a fixed and updated fork of the **MoreGames** mod, specifically compiled to resolve compatibility issues on Windows with the latest Geode versions.
+Brings all 3 playable Geometry Dash spinoffs (Meltdown, World, and SubZero) directly into Geometry Dash.
 
----
+## What's Changed in This Fork
 
-## 🛠️ What's Fixed in this Release?
+- Playable Geometry Dash Meltdown, World, and SubZero menus and levels.
+- Full Geode v4 -> v5 -> v6 migration (`asp::fs`, C++23, `geode::Popup`, `NineSlice`, 2.2091 `PlayLayer::scene`).
+- Adds a dedicated More Games button on `MenuLayer` since RobTop replaced the vanilla button in 2.2091.
 
-Many users encountered the following error when trying to use the mod:
-> `Unknown Error: Unable to find platform binary under the name "bitz.moregames.dll"`
+## Compatibility
 
-This happened because the previous releases lacked the compiled binary file for Windows. Additionally, the mod was built using an outdated SDK version.
+- **Geometry Dash**: `2.2091`
+- **Geode**: `v6.1.0`
+- **Prebuilt Release**: Windows (`waolth.moregames.geode`)
 
-**Improvements in this Fork:**
-* **Native Windows Compilation:** I have manually compiled the missing `.dll` binary, allowing the mod to load correctly on Windows systems.
-* **SDK Update:** The source code has been updated and tested for **Geode SDK v5.6.1** (previously v5.5.3).
-* **Asset Integrity:** Ensured all textures and level files are correctly packaged within the `.geode` file.
+## Installation (Windows)
 
----
+1. Make sure you have **Geometry Dash 2.2091** and **Geode v6.1.0** (or newer 6.x) installed.
+2. Download `waolth.moregames.geode` from the [Releases](https://github.com/waolth/FreeGamesFixed/releases/latest) page.
+3. Remove any older `bitz.moregames.geode` from your mods folder to avoid duplicate hooks or conflicts.
+4. Copy `waolth.moregames.geode` into your Geode mods folder:
+   ```text
+   C:\Program Files (x86)\Steam\steamapps\common\Geometry Dash\geode\mods\
+   ```
+5. Launch (or restart) Geometry Dash.
 
-## 📥 Quick Download
+## Building from Source
 
-You can download the latest packaged mod file from the Releases page:
+Make sure you have the [Geode CLI](https://docs.geode-sdk.org/getting-started/geode-cli/) and **Geode SDK v6.1.0** installed, then run:
 
-👉 **[DOWNLOAD LATEST RELEASE HERE](https://github.com/waolth/FreeGamesFixed/releases/latest)**
+```bash
+geode build
+```
 
----
+## Issues
 
-## 📖 Installation Guide
+For bugs related to this fork, please open an issue on [waolth/FreeGamesFixed/issues](https://github.com/waolth/FreeGamesFixed/issues).
 
-1.  Download the `waolth.moregames.geode` file from the link above.
-2.  Navigate to your Geometry Dash installation folder (usually managed by Steam):
-    `C:\Program Files (x86)\Steam\steamapps\common\Geometry Dash\geode\mods`
-3.  Drop the downloaded `.geode` file into the `mods` folder.
-4.  Restart Geometry Dash and enjoy!
+## Credits
 
----
-
-## ❤️ Credits & Acknowledgments
-
-* **Original Developer:** [BitZ](https://github.com/iArtie) - For the original concept and source code.
-* **Source Fork:** [supreminhogamer](https://github.com/supreminhogamer/FreeGames) - For the base of this project.
-* **Windows Fix & Maintenance:** [waolth](https://github.com/waolth) - Fixed the binary issue and updated the SDK.
-
-If this fix helped you, please consider leaving a **Star ⭐** on this repository. It helps other users find this working version!
+- **Original Author**: **BitZ** — [iArtie/FreeGames](https://github.com/iArtie/FreeGames)
+- **Geode v6.1.0 / GD 2.2091 Fork Maintainer**: **[waolth](https://github.com/waolth)**
+- Built with the [Geode SDK](https://geode-sdk.org/)

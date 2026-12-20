@@ -46,33 +46,13 @@ class $modify(LoadingLayer)
 		LoadingLayer::loadAssets();
 
 
-		std::string zipFilePath;
-			
-		
-		std::string unzipDir;
-		
-
-#ifdef GEODE_IS_WINDOWS
-
-
-		zipFilePath = geode::Mod::get()->getResourcesDir().string() + "\\" + "SpinOffGames.zip";
-
-		unzipDir = geode::Mod::get()->getResourcesDir().string() + "\\" + "SpinOffGames";
-
-#endif
-#ifdef GEODE_IS_ANDROID
-
-
-		zipFilePath = geode::Mod::get()->getResourcesDir().string() + "/" + "SpinOffGames.zip";
-
-		unzipDir = geode::Mod::get()->getResourcesDir().string() + "/" + "SpinOffGames";
-
-#endif
+		auto zipFilePath = geode::Mod::get()->getResourcesDir().join("SpinOffGames.zip");
+		auto unzipDir = geode::Mod::get()->getResourcesDir().join("SpinOffGames");
 		auto result = geode::utils::file::Unzip::intoDir(zipFilePath, unzipDir);
 		
 		CCFileUtils::get()->addTexturePack(CCTexturePack{
 		  .m_id = this->getID(),
-		  .m_paths = { unzipDir }
+		  .m_paths = { unzipDir.string() }
 			});
 
 		auto* textureCache = CCTextureCache::sharedTextureCache();
@@ -230,15 +210,43 @@ class $modify(LevelTools)
 
 	
 };
-class $modify(MenuLayer) {
-	void onMoreGames(CCObject*) {
+class $modify(MoreGamesMenuLayer, MenuLayer) {
+	bool init() {
+		if (!MenuLayer::init()) return false;
 
+		CCSprite* spr = nullptr;
+		if (CCSpriteFrameCache::sharedSpriteFrameCache()->spriteFrameByName("GJ_moreGamesBtn_001.png")) {
+			spr = CCSprite::createWithSpriteFrameName("GJ_moreGamesBtn_001.png");
+			spr->setScale(0.75f);
+		} else {
+			spr = CircleButtonSprite::createWithSpriteFrameName(
+				"meltdownIcon_001.png"_spr, 0.9f, CircleBaseColor::Green, CircleBaseSize::MediumAlt
+			);
+		}
+
+		auto btn = CCMenuItemSpriteExtra::create(
+			spr, this, menu_selector(MoreGamesMenuLayer::onCustomMoreGames)
+		);
+		btn->setID("more-games-button"_spr);
+
+		if (auto menu = this->getChildByID("right-side-menu")) {
+			menu->addChild(btn);
+			menu->updateLayout();
+		} else if (auto menu = this->getChildByID("bottom-menu")) {
+			menu->addChild(btn);
+			menu->updateLayout();
+		}
+
+		return true;
+	}
+
+	void onCustomMoreGames(CCObject*) {
 		auto* layer = more::MoreGamesLayer::create();
 
 		addChild(layer, 100);
 		layer->showLayer(false);
-		
-        }
+	}
+
 	void onPlay(CCObject* sender) {
 		auto back = Mod::get()->getSavedValue<int>("onsubzero");
 		back = 10;
@@ -246,8 +254,6 @@ class $modify(MenuLayer) {
 
 		MenuLayer::onPlay(sender);
 	}
-
-	
 };
 
 class $modify(GJGarageLayer) {
@@ -515,7 +521,7 @@ class $modify(EndLevelLayer) {
 
 			int colorID = 0;
 			auto worldScene = WorldSelectLayer::create(0);
-			// Crear la escena para Android directamente con el índice correspondiente
+			// Crear la escena para Android directamente con el Ã­ndice correspondiente
 			if (levelID > 2000 && levelID < 2006) {
 				worldScene = WorldSelectLayer::create(0);
 				colorID = 4;
